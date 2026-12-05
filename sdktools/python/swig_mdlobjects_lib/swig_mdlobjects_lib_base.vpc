@@ -1,0 +1,97 @@
+//-----------------------------------------------------------------------------
+//
+//	swig_mdlobjects_lib_base.vpc - swig_mdlobjects Python library - Base VPC file
+//
+//	Do not compile this directly, compile the swig_mdlobjects_lib_python#.#.vpc
+//	files for the desired version of python
+//
+//-----------------------------------------------------------------------------
+
+$MacroRequired		"PYTHONVER"
+
+$Macro SRCDIR		"..\..\.."
+
+$Macro NOAPPENDPLATSUBDIR "1"
+$Macro OUTBINDIR	"$SRCDIR/../game/sdktools/python$PLATSUBDIR/$PYTHONVER/lib/site-packages/vs"
+
+$Macro OUTLIBNAME	"swig_mdlobjects_python$PYTHONVER"
+
+$Macro OUTLIBDIR	"$SRCDIR\lib\public\python$PLATSUBDIR"
+
+$Include "$SRCDIR/vpc_scripts/source_lib_win32_base.vpc"
+
+$Include "$SRCDIR/vpc_scripts/python_inc_$PYTHONVER.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$EnableC++Exceptions			"Yes (/EHsc)"
+		$AdditionalIncludeDirectories	"$BASE;$SRCDIR/common/python/$PYTHONVER;$SRCDIR/public/python"
+		// The debug_lib_check.cpp thing doesn't like LIBNAME's with a . in them
+		$PreprocessorDefinitions		"$BASE;LIBNAME=swig_mdlobjects_python"
+	}
+
+	$General
+	{
+		$AdditionalProjectDependencies	"$BASE;tier0;appframework;mathlib;tier1;filesystem_stdio;datacache;datamodel;movieobjects;mdlobjects"
+	}
+}
+
+$Configuration	"Debug"
+{
+	$General
+	{
+		$OutputDirectory				"Debug_Python$PYTHONVER$PLATSUBDIR"	[!$VS2010]
+		$IntermediateDirectory			"Debug_Python$PYTHONVER$PLATSUBDIR"
+	}
+}
+
+$Configuration	"Release"
+{
+	$General
+	{
+		$OutputDirectory				"Release_Python$PYTHONVER$PLATSUBDIR"	[!$VS2010]
+		$IntermediateDirectory			"Release_Python$PYTHONVER$PLATSUBDIR"
+	}
+}
+
+
+//-----------------------------------------------------------------------------
+// 
+//-----------------------------------------------------------------------------
+$Macro		SWIGFILE	"mdlobjects"
+$Macro		SWIGDEPS	"..\valve_pyd\appframework.i"
+$Macro		SWIGDEPS	"$SWIGDEPS;..\swig_common\swig_common.i"
+$Macro		SWIGDEPS	"$SWIGDEPS;..\swig_common\dme_getattr.i"
+$Macro		SWIGDEPS	"$SWIGDEPS;..\swig_common\swig_dmelement_wrap.i"
+$Macro		SWIGDEPS	"$SWIGDEPS;..\valve_pyd\mathlib.i"
+$Macro		SWIGDEPS	"$SWIGDEPS;..\valve_pyd\misc.i"
+$Macro		SWIGDEPS	"$SWIGDEPS;..\valve_pyd\tier1.i"
+$Macro		SWIGDEPS	"$SWIGDEPS;$SRCDIR\public\bspflags.h"
+$Macro		SWIGDEPS	"$SWIGDEPS;$SRCDIR\public\color.h"
+$Macro		SWIGDEPS	"$SWIGDEPS;$LIBPUBLIC\appframework$_STATICLIB_EXT"
+$Macro		SWIGDEPS	"$SWIGDEPS;$SRCDIR\..\game\bin\filesystem_stdio$_DLL_EXT"
+$Macro		SWIGDEPS	"$SWIGDEPS;$SRCDIR\..\game\bin\datacache$_DLL_EXT"
+$Macro		SWIGDEPS	"$SWIGDEPS;$LIBPUBLIC\mathlib$_STATICLIB_EXT"
+$Macro		SWIGDEPS	"$SWIGDEPS;$LIBPUBLIC\tier1$_STATICLIB_EXT"
+$Macro		SWIGDEPS	"$SWIGDEPS;$LIBPUBLIC\datamodel$_STATICLIB_EXT"
+$Macro		SWIGDEPS	"$SWIGDEPS;$LIBPUBLIC\mdlobjects$_STATICLIB_EXT"
+$Macro		SWIGDEPS	"$SWIGDEPS;$LIBPUBLIC\movieobjects$_STATICLIB_EXT"
+$Macro		AUTOSWIG	1
+$Include	"$SRCDIR/vpc_scripts/swig_python.vpc"
+
+//-----------------------------------------------------------------------------
+// NOTE: This has to be after all of the swig_dme stuff
+//-----------------------------------------------------------------------------
+$Configuration
+{
+	$Compiler
+	{
+		$PreprocessorDefinitions	"$BASE;$SWIG_MODULES"
+	}
+}
+
+$Project "swig_mdlobjects_lib_python$PYTHONVER"
+{
+}

@@ -1,0 +1,10 @@
+//======= Copyright © 1996-2009, Valve Corporation, All rights reserved. ======
+//
+//	datamodel_pyd_python2.5.vpc - Valve Datamodel Python wrapper
+//
+//=============================================================================
+
+
+$Macro PYTHONVER	"2.5"
+
+$Include "datamodel_pyd_base.vpc"

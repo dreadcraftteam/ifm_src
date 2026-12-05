@@ -1,0 +1,10 @@
+//======= Copyright © 1996-2009, Valve Corporation, All rights reserved. ======
+//
+//	swig_materialobjects_lib_python2.5.vpc - Python swig_materialobjects wrapper library
+//
+//=============================================================================
+
+
+$Macro PYTHONVER	"2.5"
+
+$Include "swig_materialobjects_lib_base.vpc"

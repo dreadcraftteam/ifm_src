@@ -1,0 +1,74 @@
+//-----------------------------------------------------------------------------
+//
+//	animEngine_base.vpc - Maya Anim Engine Python Module - Base VPC file
+//
+//	Do not compile this directly, compile the animEngine_python#.#.vpc files
+//
+//-----------------------------------------------------------------------------
+
+
+$MacroRequired		"PYTHONVER"
+
+$Macro SRCDIR		"..\..\.."
+
+$Macro NOAPPENDPLATSUBDIR "1"
+$Macro OUTBINDIR	"$SRCDIR\..\game\sdktools\python$PLATSUBDIR\$PYTHONVER\lib\site-packages\animEngine"
+$Macro OUTBINNAME	"_animEngine"
+
+$Include "$SRCDIR\vpc_scripts\source_dll_win32_base.vpc"
+
+$Include "$SRCDIR\vpc_scripts\python_base.vpc"
+
+$Configuration
+{
+	$General	[$VS2010]
+	{
+		$TargetExtension	".pyd"
+	}
+
+	$Compiler
+	{
+		$EnableC++Exceptions			"Yes (/EHsc)"
+		$PreprocessorDefinitions		"$BASE;SWIG_TYPE_TABLE=animEngine"
+	}
+}
+
+$Configuration	"Debug"
+{
+	$Linker
+	{
+		$OutputFile				"Debug_Python$PYTHONVER$PLATSUBDIR\_animEngine.pyd"
+	}
+}
+
+$Configuration	"Release"
+{
+	$Linker
+	{
+		$OutputFile				"Release_Python$PYTHONVER$PLATSUBDIR\_animEngine.pyd"
+	}
+}
+
+$Macro      SWIGDEPS        ";"
+$Macro		SWIGFILE		"animEngine"
+$Include	"$SRCDIR\vpc_scripts\swig_python.vpc"
+
+$Project	"animEngine_python_$PYTHONVER"
+{
+	$Folder "Header Files"
+	{
+		$File	"pyAnimEngine.h"
+		$File	"engine.h"
+		$File	"animEngine.h"
+		$File	"fileEngine.h"
+		$File	"utilEngine.h"
+	}
+
+	$Folder "Source Files"
+	{
+		$File	"pyAnimEngine.cpp"
+		$File	"animEngine.c"
+		$File	"fileEngine.c"
+		$File	"utilEngine.c"
+	}
+}

@@ -1,0 +1,61 @@
+//-----------------------------------------------------------------------------
+//	DMXTEST.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro PYTHONVER	"2.5"
+$Macro SRCDIR		"..\.."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin\unittests"
+
+$Include "$SRCDIR\vpc_scripts\source_dll_win32_base.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories		"$BASE,$SRCDIR\game\shared,$SRCDIR\utils\common;$SRCDIR\common\python\$PYTHONVER;$SRCDIR\public\python"
+		$PreprocessorDefinitions			"$BASE;DMXTEST_EXPORTS"
+	}
+}
+
+$Project "Dmxtest"
+{
+	$Folder	"Source Files"
+	{
+		$File	"dmxtest.cpp"
+		$File	"dmxtest_dmeloglayers.cpp"
+		$File	"dmxtestarray.cpp"
+		$File   "dmxtestcurveedit.cpp"
+		$File	"dmxtestdmelog.cpp"
+		$File	"dmxtestloader.cpp"
+		$File	"dmxtestnotify.cpp"
+		$File	"dmxtestrigconstraints.cpp"
+		$File	"dmxtestserialization.cpp"
+		$File	"dmxtestundoredo.cpp"
+		$File	"$SRCDIR\public\interpolatortypes.cpp"
+		$File	"$SRCDIR\public\movieobjects\movieobjects.cpp"
+	}
+
+	$Folder	"Header Files"
+	{
+		$File	"$SRCDIR\public\interpolatortypes.h"
+	}
+
+	$Folder "Link Libraries"
+	{
+		$File	"$SRCDIR\lib\public\bonesetup.lib"
+		$File	"$SRCDIR\lib\public\choreoobjects.lib"
+		$File	"$SRCDIR\lib\public\datamodel.lib"
+		$File	"$SRCDIR\lib\public\dmserializers.lib"
+		$File	"$SRCDIR\lib\public\dmxloader.lib"
+		$File	"$SRCDIR\lib\public\mathlib.lib"
+		$File	"$SRCDIR\lib\public\movieobjects.lib"
+		$File	"$SRCDIR\lib\public\sfmobjects.lib"
+		$File	"$SRCDIR\lib\public\tier2.lib"
+		$File	"$SRCDIR\lib\public\tier3.lib"
+		$File	"$SRCDIR\lib\public\unitlib.lib"
+		$File	"$SRCDIR\lib\common\python\2.5\python25.lib"
+		$File   "$SRCDIR\lib\public\python\valvePython_python$PYTHONVER.lib"
+	}
+}

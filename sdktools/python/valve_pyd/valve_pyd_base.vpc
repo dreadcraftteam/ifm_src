@@ -1,0 +1,168 @@
+//======= Copyright © 1996-2009, Valve Corporation, All rights reserved. ======
+//
+//	valve_pyd_base.vpc - Valve Python Module - Base VPC file
+//
+//	Do not compile this directly, compile the valve_pyd_python#.#.vpc files
+//
+//=============================================================================
+
+$MacroRequired		"PYTHONVER"
+
+$Macro SRCDIR		"..\..\.."
+
+$Macro NOAPPENDPLATSUBDIR "1"
+$Macro OUTBINDIR	"$SRCDIR\..\game\sdktools\python$PLATSUBDIR\$PYTHONVER\lib\site-packages\vs"
+$Macro OUTBINNAME	"valve_pyd"
+
+$Include "$SRCDIR\vpc_scripts\source_dll_win32_base.vpc"
+
+$Include "$SRCDIR\vpc_scripts\python_base.vpc"
+
+$Configuration
+{
+	$General	[$VS2010]
+	{
+		$TargetExtension	".pyd"
+	}
+
+	$Compiler
+	{
+		$EnableC++Exceptions			"Yes (/EHsc)"
+	}
+
+	$General
+	{
+		$AdditionalProjectDependencies		"$BASE;tier0;appframework;mathlib;tier1;datacache;materialsystem;tier3"
+	}
+}
+
+$Configuration	"Debug"
+{
+	$Linker
+	{
+		$OutputFile				"Debug_Python$PYTHONVER$PLATSUBDIR\valve_pyd.pyd"
+	}
+}
+
+$Configuration	"Release"
+{
+	$Linker
+	{
+		$OutputFile				"Release_Python$PYTHONVER$PLATSUBDIR\valve_pyd.pyd"
+	}
+}
+
+$Macro          SWIGFILE                "ipc"
+$Macro			SWIGDEPS				"ipc.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;../swig_common/swig_common.i"
+$Include        "$SRCDIR/vpc_scripts/swig_python.vpc"
+
+$Macro          SWIGFILE                "appframework"
+$Macro			SWIGDEPS				"$LIBPUBLIC\appframework$_STATICLIB_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;../swig_common/swig_common.i"
+$Include        "$SRCDIR/vpc_scripts/swig_python.vpc"
+
+$Macro          SWIGFILE                "mathlib"
+$Macro			SWIGDEPS				"$LIBPUBLIC\mathlib$_STATICLIB_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;../swig_common/swig_common.i"
+$Include        "$SRCDIR/vpc_scripts/swig_python.vpc"
+
+$Macro          SWIGFILE                "misc"
+$Macro			SWIGDEPS				"appframework.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;../swig_common/swig_common.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\color.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\appframework$_STATICLIB_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\..\game\bin\filesystem_stdio$_DLL_EXT"
+$Include        "$SRCDIR/vpc_scripts/swig_python.vpc"
+
+$Macro          SWIGFILE                "tier1"
+$Macro			SWIGDEPS				"appframework.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;../swig_common/swig_common.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;mathlib.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;misc.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\color.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\appframework$_STATICLIB_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\..\game\bin\filesystem_stdio$_DLL_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\mathlib$_STATICLIB_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\tier1$_STATICLIB_EXT"
+$Include        "$SRCDIR/vpc_scripts/swig_python.vpc"
+
+$Macro          SWIGFILE                "studio"
+$Macro			SWIGDEPS				"appframework.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;../swig_common/swig_common.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;mathlib.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;misc.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\tier0\basetypes.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\color.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\filesystem.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\bspflags.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\appframework$_STATICLIB_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\mathlib$_STATICLIB_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\tier1$_STATICLIB_EXT"
+$Include        "$SRCDIR/vpc_scripts/swig_python.vpc"
+
+$Macro          SWIGFILE                "materialsystem"
+$Macro			SWIGDEPS				"appframework.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;../swig_common/swig_common.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;tier1.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\iappsystem.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\color.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\filesystem.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\mathlib$_STATICLIB_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\tier1$_STATICLIB_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\..\game\bin\materialsystem$_DLL_EXT"
+$Include        "$SRCDIR/vpc_scripts/swig_python.vpc"
+
+$Macro          SWIGFILE                "tier3"
+$Macro			SWIGDEPS				"appframework.i"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\iappsystem.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\color.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\filesystem.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\studio.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\bspflags.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$SRCDIR\public\datacache\imdlcache.h"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\mathlib$_STATICLIB_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\tier1$_STATICLIB_EXT"
+$Macro			SWIGDEPS				"$SWIGDEPS;$LIBPUBLIC\tier3$_STATICLIB_EXT"
+$Include        "$SRCDIR/vpc_scripts/swig_python.vpc"
+
+
+$Project	"valve_pyd_python$PYTHONVER"
+{
+	$Folder "External"
+	{
+		$File   "$SRCDIR\public\interpolatortypes.cpp"
+		$File   "$SRCDIR\public\interpolatortypes.h"
+		$File   "$SRCDIR\public\studio.cpp"
+		$File   "$SRCDIR\public\studio_virtualmodel.cpp"
+		$File   "$SRCDIR\public\collisionutils.cpp"
+	}
+
+	$Folder "Header Files"
+	{
+		$File	"ipc.h"
+	}
+
+	$Folder "Source Files"
+	{
+		$File	"ipc.cpp"
+		$File	"valve_pyd.cpp"
+		$File	"mdlutils_extend.cpp"
+	}
+
+	$Folder "SWIG Source"
+	{
+		$File	"../swig_common/swig_common.i"
+	}
+
+	$Folder "Link Libraries"
+	{
+		$Lib   "$LIBPUBLIC\appframework"
+		$Lib   "$LIBPUBLIC\bonesetup"
+		$Lib   "$LIBPUBLIC\mathlib"
+		$Lib   "$LIBPUBLIC\tier2"
+		$Lib   "$LIBPUBLIC\tier3"
+		$Lib   "$SRCDIR\lib\public\python$PLATSUBDIR\valvePython_python$PYTHONVER"
+		$Lib   "$LIBPUBLIC\shaderlib"
+	}
+}

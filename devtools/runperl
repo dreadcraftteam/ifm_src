@@ -1,0 +1,8 @@
+# Cygwin needs to specify perl.exe specifically or it might run
+# the wrong Perl on your system.
+
+if [ `uname` == "CYGWIN_NT-5.1" ]; then
+        perl.exe $*
+else
+        perl $*
+fi

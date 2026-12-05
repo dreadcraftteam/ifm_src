@@ -1,0 +1,174 @@
+//============ Copyright (c) Valve Corporation, All rights reserved. ============
+//	comiccreator.vpc
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+// Needs SRCDIR and COMICCREATORSRCDIR defined
+
+$Project
+{
+	$Folder	"Source Files"
+	{
+		$Folder "ComicCreator"
+		{
+			$Folder "Controller"
+			{
+				$File "$COMICCREATORSRCDIR/comicbookcontroller_actions.cpp"
+				$File "$COMICCREATORSRCDIR/comicbookcontroller_data.cpp"
+				$File "$COMICCREATORSRCDIR/comicbookcontroller_moviemaker.cpp"
+				$File "$COMICCREATORSRCDIR/comicbookcontroller_ui.cpp"
+				$File "$COMICCREATORSRCDIR/comicbookcontroller.cpp"
+				$File "$COMICCREATORSRCDIR/comicbookcontroller.h"
+				$File "$COMICCREATORSRCDIR/comicbookpasteboard.cpp"
+				$File "$COMICCREATORSRCDIR/comicbookpasteboard.h"
+				$File "$COMICCREATORSRCDIR/comictemplatecontroller.cpp"
+				$File "$COMICCREATORSRCDIR/comictemplatecontroller.h"
+			}
+			$Folder "Model"
+			{			
+				$Folder "Draw related"
+				{		
+					$File "$COMICCREATORSRCDIR/dmecomicballoon.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomicballoon.h"		
+					$File "$COMICCREATORSRCDIR/dmecomicboundingbox.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomicboundingbox.h"
+					$File "$COMICCREATORSRCDIR/dmecomicbook.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomicbook.h"	
+					$File "$COMICCREATORSRCDIR/dmecomicimage.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomicimage.h"
+					$File "$COMICCREATORSRCDIR/dmecomiclayer.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomiclayer.h"
+					$File "$COMICCREATORSRCDIR/dmecomicmetaobject.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomicmetaobject.h"
+					$File "$COMICCREATORSRCDIR/dmecomicpage.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomicpage.h"
+					$File "$COMICCREATORSRCDIR/dmecomicpanel.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomicpanel.h"
+					$File "$COMICCREATORSRCDIR/dmecomictail.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomictail.h"
+				}
+				$Folder "Path related"
+				{
+					$File "$COMICCREATORSRCDIR/dmecomicpath.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomicpath.h"
+					$File "$COMICCREATORSRCDIR/dmecomicpoint.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomicpoint.h"
+				}
+				$Folder "Text related"
+				{
+					$File "$COMICCREATORSRCDIR/dmecomictextbox.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomictextbox.h"
+					$File "$COMICCREATORSRCDIR/dmecomictextstyle.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomictextstyle.h"
+					$File "$COMICCREATORSRCDIR/dmecomictextchar.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomictextchar.h"	
+				}
+				$File "$COMICCREATORSRCDIR/comicmodelfactory.cpp"
+				$File "$COMICCREATORSRCDIR/comicmodelfactory.h"
+				$File "$COMICCREATORSRCDIR/comicundoelements.cpp"
+				$File "$COMICCREATORSRCDIR/comicundoelements.h"
+				$File "$COMICCREATORSRCDIR/dmecomicsettings.cpp"
+				$File "$COMICCREATORSRCDIR/dmecomicsettings.h"
+			}
+			$Folder "View"
+			{
+				$Folder "Box related"
+				{
+					$File "$COMICCREATORSRCDIR/dmecomicselectionbox.cpp"
+					$File "$COMICCREATORSRCDIR/dmecomicselectionbox.h"				
+				}
+				$Folder "Cairo/Pango related"
+				{
+					$File "$COMICCREATORSRCDIR/cairocontext.cpp"
+					$File "$COMICCREATORSRCDIR/cairocontext.h"
+					$File "$COMICCREATORSRCDIR/cairofontface.cpp"
+					$File "$COMICCREATORSRCDIR/cairofontface.h"
+					$File "$COMICCREATORSRCDIR/cairopangolayout.cpp"
+					$File "$COMICCREATORSRCDIR/cairopangolayout.h"
+					$File "$COMICCREATORSRCDIR/cairorendercontext.cpp"
+					$File "$COMICCREATORSRCDIR/cairorendercontext.h"
+					$File "$COMICCREATORSRCDIR/cairoview.cpp"
+					$File "$COMICCREATORSRCDIR/cairoview.h"
+				}	
+				$Folder "Comic Editor" 
+				{
+					$File "$COMICCREATORSRCDIR/comiceditorcontentview.cpp"
+					$File "$COMICCREATORSRCDIR/comiceditorcontentview.h"
+					$File "$COMICCREATORSRCDIR/comiceditoroverlayview.cpp"
+					$File "$COMICCREATORSRCDIR/comiceditoroverlayview.h"
+					$File "$COMICCREATORSRCDIR/comiceditorpage.cpp"
+					$File "$COMICCREATORSRCDIR/comiceditorpage.h"
+					$File "$COMICCREATORSRCDIR/comicpageview_actions.cpp"
+					$File "$COMICCREATORSRCDIR/comicpageview_dragdrop.cpp"
+					$File "$COMICCREATORSRCDIR/comicpageview_drawing.cpp"
+					$File "$COMICCREATORSRCDIR/comicpageview_keyboard.cpp"
+					$File "$COMICCREATORSRCDIR/comicpageview_menu.cpp"
+					$File "$COMICCREATORSRCDIR/comicpageview_mouse.cpp"
+					$File "$COMICCREATORSRCDIR/comicpageview_selection.cpp"
+					$File "$COMICCREATORSRCDIR/comicpageview.cpp"
+					$File "$COMICCREATORSRCDIR/comicpageview.h"
+					$File "$COMICCREATORSRCDIR/comicselectcontentforpaneldialog.cpp"
+					$File "$COMICCREATORSRCDIR/comicselectcontentforpaneldialog.h"
+					$File "$COMICCREATORSRCDIR/comicviewportarea.cpp"
+					$File "$COMICCREATORSRCDIR/comicviewportarea.h"
+				}
+				$Folder "Comic Transport"
+				{
+					$File "$COMICCREATORSRCDIR/comiccustompagedialog.cpp"
+					$File "$COMICCREATORSRCDIR/comiccustompagedialog.h"	
+					$File "$COMICCREATORSRCDIR/comicpagetransportpageimage.cpp"
+					$File "$COMICCREATORSRCDIR/comicpagetransportpageimage.h"
+					$File "$COMICCREATORSRCDIR/comicpagetransportpage.cpp"
+					$File "$COMICCREATORSRCDIR/comicpagetransportpage.h"
+					$File "$COMICCREATORSRCDIR/comicpagetransportview.cpp"
+					$File "$COMICCREATORSRCDIR/comicpagetransportview.h"	
+				}
+				$Folder "Comic Templates"
+				{
+					$File "$COMICCREATORSRCDIR/comictemplatescontentview.cpp"
+					$File "$COMICCREATORSRCDIR/comictemplatescontentview.h"
+					$File "$COMICCREATORSRCDIR/comictemplatespage.cpp"
+					$File "$COMICCREATORSRCDIR/comictemplatespage.h"
+				}
+				$Folder "SFM / VGUI Extensions"
+				{
+					$File "$COMICCREATORSRCDIR/comicbuttonlabel.cpp"
+					$File "$COMICCREATORSRCDIR/comicbuttonlabel.h"
+					$File "$COMICCREATORSRCDIR/comicbuttontextentry.cpp"
+					$File "$COMICCREATORSRCDIR/comicbuttontextentry.h"
+					$File "$COMICCREATORSRCDIR/comicmoviemakerstate.cpp"
+					$File "$COMICCREATORSRCDIR/comicmoviemakerstate.h"
+					$File "$COMICCREATORSRCDIR/comicrendertask.cpp"
+					$File "$COMICCREATORSRCDIR/comicrendertask.h"
+					$File "$COMICCREATORSRCDIR/comicsfmhelper.cpp"
+					$File "$COMICCREATORSRCDIR/comicsfmhelper.h"
+					$File "$COMICCREATORSRCDIR/comictogglebutton.cpp"
+					$File "$COMICCREATORSRCDIR/comictogglebutton.h"
+					$File "$COMICCREATORSRCDIR/comicvguihelper.cpp"
+					$File "$COMICCREATORSRCDIR/comicvguihelper.h"
+				}
+			}
+			$file "$COMICCREATORSRCDIR/comicalignment.h"
+			$File "$COMICCREATORSRCDIR/comicbookdefines.h"
+			$File "$COMICCREATORSRCDIR/comicmodes.h"
+			$File "$COMICCREATORSRCDIR/comicbooklogging.h"
+		}
+	}
+	$Folder "Link Libraries"
+	{
+		$Folder "ComicCreator \ ThirdParty"
+		{
+			$File "$SRCDIR\lib\common\cairo\cairo-static.lib"
+			$File "$SRCDIR\lib\common\libpng\libpng.lib"
+			$File "$SRCDIR\lib\common\zlib\zlib.lib"
+			$File "$SRCDIR\lib\common\glib\glib-2.0.lib"
+			$File "$SRCDIR\lib\common\glib\gmodule-2.0.lib"
+			$File "$SRCDIR\lib\common\glib\gobject-2.0.lib"
+			$File "$SRCDIR\lib\common\pango\pango-1.0.lib"
+			$File "$SRCDIR\lib\common\pango\pangocairo-1.0.lib"
+			$File "$SRCDIR\lib\common\pango\pangoft2-1.0.lib"
+			$File "$SRCDIR\lib\common\pango\pangowin32-1.0.lib"
+		}
+	}
+}

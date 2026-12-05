@@ -1,0 +1,61 @@
+//-----------------------------------------------------------------------------
+//	SFMOBJECTS.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro PYTHONVER	"2.5"
+$Macro SRCDIR		".."
+
+$Include "$SRCDIR\vpc_scripts\source_lib_base.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories		"$BASE,$SRCDIR\common\python\$PYTHONVER;$SRCDIR\public\python"
+		$PreprocessorDefinitions			"$BASE;SFMOBJECTS_LIB"
+	}
+}
+
+$Project "sfmobjects"
+{
+	$Folder	"Header Files"
+	{
+	}
+
+	$Folder	"Source Files"
+	{
+		$File	"dmegrapheditorstate.cpp"
+		$File	"dmegrapheditorcurve.cpp"
+		$File	"dmeprojectedlight.cpp"
+		$File	"flexcontrolbuilder.cpp"
+		$File   "grapheditor.cpp"
+		$File   "grapheditorview.cpp"
+		$File	"loggraph.cpp"
+		$File	"sfmanimationsetutils.cpp"
+		$File	"sfmanimsetscriptcontext.cpp"
+		$File	"sfmphonemeextractor.cpp"
+		$File	"sfmrigutils.cpp"
+		$File	"sfmscriptcommands.cpp"
+		$File	"sfmscriptmgr.cpp"
+		$File	"sfmsession.cpp"
+	}
+
+	$Folder	"Interface"
+	{
+		$File   "$SRCDIR\public\sfmobjects\dmegrapheditorstate.h"
+		$File	"$SRCDIR\public\sfmobjects\dmegrapheditorcurve.h"
+		$File	"$SRCDIR\public\sfmobjects\dmeprojectedlight.h"
+		$File	"$SRCDIR\public\sfmobjects\flexcontrolbuilder.h"
+		$File	"$SRCDIR\public\sfmobjects\grapheditor.h"
+		$File	"$SRCDIR\public\sfmobjects\grapheditorview.h"
+		$File	"$SRCDIR\public\sfmobjects\loggraph.h"
+		$File	"$SRCDIR\public\sfmobjects\sfmanimationsetutils.h"
+		$File	"$SRCDIR\public\sfmobjects\sfmanimsetscriptcontext.h"
+		$File	"$SRCDIR\public\sfmobjects\sfmphonemeextractor.h"
+		$File	"$SRCDIR\public\sfmobjects\sfmrigutils.h"
+		$File	"$SRCDIR\public\sfmobjects\sfmscriptmgr.h"
+		$File	"$SRCDIR\public\sfmobjects\sfmsession.h"
+	}
+}

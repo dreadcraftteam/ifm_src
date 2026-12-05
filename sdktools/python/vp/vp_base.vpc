@@ -1,0 +1,81 @@
+//-----------------------------------------------------------------------------
+//
+//	vp.vpc - Main Valve Python module - Base VPC file
+//
+//	Do not compile this directly.  Compile vp_##.vpc files
+//
+//
+//-----------------------------------------------------------------------------
+
+$MacroRequired		"PYTHONVER"
+
+$Macro SRCDIR		"..\..\.."
+
+$Macro NOAPPENDPLATSUBDIR "1"
+$Macro OUTBINDIR	"$SRCDIR\..\game\sdktools\python$PLATSUBDIR\$PYTHONVER\lib\site-packages"
+$Macro OUTBINNAME	"vp"
+
+$Include "$SRCDIR\vpc_scripts\source_dll_win32_base.vpc"
+
+$Include "$SRCDIR\vpc_scripts\python_base.vpc"
+
+$Configuration	"Debug"
+{
+	$General	[$VS2010]
+	{
+		$TargetExtension	".pyd"
+	}
+
+	$Linker
+	{
+		$OutputFile				"Debug_Python$PYTHONVER$PLATSUBDIR\vp.pyd"
+	}
+}
+
+$Configuration	"Release"
+{
+	$General	[$VS2010]
+	{
+		$TargetExtension	".pyd"
+	}
+
+	$Linker
+	{
+		$OutputFile				"Release_Python$PYTHONVER$PLATSUBDIR\vp.pyd"
+	}
+}
+
+$Project	"vp_python$PYTHONVER"
+{
+	$Folder	"Source Files"
+	{
+		$File	"vp.cpp"
+	}
+
+	$Folder "External"
+	{
+		$File   "$SRCDIR\public\interpolatortypes.cpp"
+		$File   "$SRCDIR\public\interpolatortypes.h"
+		$File   "$SRCDIR\public\movieobjects\movieobjects.cpp"
+		$File   "$SRCDIR\public\materialobjects\materialobjects.cpp"
+		$File   "$SRCDIR\public\vgui_controls\vgui_controls.cpp"
+	}
+
+	$Folder	"Link Libraries"
+	{
+		$Lib    "$LIBPUBLIC\appframework"
+		$Lib 	"$LIBPUBLIC\bitmap"
+		$Lib 	"$LIBPUBLIC\bonesetup"
+		$Lib    "$LIBPUBLIC\datamodel"
+		$Lib    "$LIBPUBLIC\dmserializers"
+		$Lib 	"$LIBPUBLIC\dmxloader"
+		$Lib    "$LIBPUBLIC\materialobjects"
+		$Lib	"$LIBPUBLIC\mathlib"	
+		$Lib    "$LIBPUBLIC\movieobjects"
+		$Lib    "$LIBPUBLIC\tier2"
+		$Lib    "$LIBPUBLIC\tier3"
+		$Lib    "$LIBPUBLIC\vgui_controls"
+		$Lib	"$LIBPUBLIC\resourcefile"
+		$Lib	"$SRCDIR\lib\public\python$PLATSUBDIR\valvePython_python$PYTHONVER"
+	}
+}

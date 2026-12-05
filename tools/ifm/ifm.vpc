@@ -1,0 +1,276 @@
+//-----------------------------------------------------------------------------
+//	IFM.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro PYTHONVER	"2.5"
+$Macro SRCDIR		"..\.."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin\tools"
+$Macro RESOURCEDIR	"$SRCDIR\..\game\hl2\resource"
+
+$Macro COMICCREATORSRCDIR ".\comiccreator"
+
+$Include "$COMICCREATORSRCDIR\comiccreator.vpc"
+
+$Include "$SRCDIR\vpc_scripts\source_dll_win32_base.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories		"$BASE,.\,..\common,$SRCDIR\game\shared," \
+			"$SRCDIR\common\python\$PYTHONVER,$SRCDIR\public\python," \
+			"$SRCDIR\common\cairo,$SRCDIR\common\pango,$SRCDIR\common\glib"
+		$PreprocessorDefinitions			"$BASE;IFM_EXPORTS"
+		$Create/UsePrecompiledHeader		"Use Precompiled Header (/Yu)"
+		$Create/UsePCHThroughFile			"cbase.h"
+	}
+
+	$Linker
+	{
+		$AdditionalDependencies				"$BASE Psapi.lib winmm.lib ws2_32.lib"
+		$AdditionalLibraryDirectories           "$BASE;$SRCDIR\lib\common\python\$PYTHONVER"
+	}
+}
+
+$Project "ifm"
+{
+	$Folder	"Source Files"
+	{
+		$File	"AnimationSetCreateDialog.cpp"
+		$File	"AnimationSetEditor.cpp"
+		$File	"AnimationSetEditorController.cpp"
+		$File	"AnimSetTimelineOverlayPanel.cpp"
+		$File	"AnimSetAttributeSliderPanel.cpp"
+		$File	"AnimSetPresetFaderPanel.cpp"
+		$File	"ClipBrowserClientArea.cpp"
+		$File	"ClipBrowserPage.cpp"
+		$File	"ClipEditorBasePage.cpp"
+		$File	"ClipEditorStoryboardPage.cpp"
+		$File	"ClipEditorTimelinePage.cpp"
+		$File	"ClipPlayer.cpp"
+		$File	"ClipScrubber.cpp"
+		$File	"ClipTimeline.cpp"
+		$File	"CompositingMaterialProxies.cpp"
+		$File	"CreateSFMAnimation.cpp"
+		$File	"dmearcballrenderable.cpp"
+		$File	"dmecolorcorrectionfxclip.cpp"
+		$File	"dmegamecommand.cpp"
+		$File	"dmegameparticlesystem.cpp"
+		$File	"dmegametempent.cpp"
+		$File	"dmehslgrainfxclip.cpp"
+		$File	"dmeenginepostfxclip.cpp"
+		$File	"dmeparticlesystem.cpp"
+		$File	"DmePuppet.cpp"
+		$File	"$SRCDIR\public\tier1\interpolatedvar.cpp"
+		$File	"DmePuppetCollide.cpp"
+		$File	"dmeviewportfxclip.cpp"
+		$File	"FilmStripPanel.cpp"
+		$File	"grapheditorpanel.cpp"
+		$File	"grapheditortoolbar.cpp"
+		$File	"ifm_dragdrop.cpp"
+		$File	"ifm_edgethumb.cpp"
+		$File	"ifm_inoutthumb.cpp"
+		$File	"ifm_mouseoperations.cpp"
+		$File	"infopage.cpp"
+		$File	"midiutils.cpp"
+		$File	"MouseDragOperation.cpp"
+		$File	"MouseMessageForwardingPanel.cpp"
+		$File	"MovieDoc.cpp"
+		$File	"movielayoff.cpp"
+		$File	"MovieMaker.cpp"
+		$File	"particlesystemquery.cpp"
+		$File	"posterlayoff.cpp"
+		$File	"PropertiesContainer.cpp"
+		$File	"qtremotematerial.cpp"
+		$File	"rollstickhelper.cpp"
+		$File	"ScriptEditorPage.cpp"
+		$File	"SetClipNameDialog.cpp"
+		$File	"SetSoundNameDialog.cpp"
+		$File	"SetProgressiveRefinementDialog.cpp"
+		$File	"sfm_utils.cpp"
+		$File	"sfm_renderutils.cpp"
+		$File	"statusbar.cpp"
+		$File	"StatusBarColorPicker.cpp"
+		$File	"TimeCode.cpp"
+		$File	"TimeSelectionOps.cpp"
+		$File	"TimeSelectionUIPanel.cpp"
+		$File	"TrackGroupSplitter.cpp"
+		$File	"TrackGroupVisibilityPanel.cpp"
+		$File   "videocachectrl.cpp"
+		$File	"cbase.cpp"
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$Create/UsePrecompiledHeader		"Create Precompiled Header (/Yc)"
+				}
+			}
+		}
+
+		$Folder	"3d Tools"
+		{
+			$File	"3dcameratool.cpp"
+			$File	"3dcameratool.h"
+			$File	"3dmovetransformtool.cpp"
+			$File	"3dmovetransformtool.h"
+			$File	"base3dviewporttool.cpp"
+			$File	"base3dviewporttool.h"
+			$File	"CameraHelper.h"
+			$File	"i3dviewporttool.h"
+			$File	"ifmrenderable.cpp"
+			$File	"ifmrenderable.h"
+			$File	"ToolViewportBase.cpp"
+			$File	"ToolViewportBase.h"
+			$File	"ToolViewportPage.cpp"
+			$File	"ToolViewportPage.h"
+			$File	"ToolViewportFullscreenPage.cpp"
+			$File	"ToolViewportFullscreenPage.h"
+			$File	"ViewPortArea.cpp"
+			$File	"ViewPortArea.h"
+			$File	"dmetransformpath.cpp"
+			$File	"dmetransformpath.h"
+			$File	"transformmanipulator.cpp"
+			$File	"TransformManipulator.h"
+		}
+		
+	}
+
+	$Folder	"Header Files"
+	{
+		$File	"animationlayer.h"
+		$File	"$SRCDIR\public\tier1\interpolatedvar.h"
+		$File	"AnimationSetCreateDialog.h"
+		$File	"AnimationSetEditor.h"
+		$File	"AnimationSetEditorController.h"
+		$File	"AnimSetAttributeSliderPanel.h"
+		$File	"AnimSetPresetFaderPanel.h"
+		$File	"AnimSetTimelineOverlayPanel.h"
+		$File	"cbase.h"
+		$File	"ClipBrowserClientArea.h"
+		$File	"ClipBrowserPage.h"
+		$File	"ClipEditorBasePage.h"
+		$File	"ClipEditorStoryboardPage.h"
+		$File	"ClipEditorTimelinePage.h"
+		$File	"ClipPlayer.h"
+		$File	"ClipScrubber.h"
+		$File	"ClipTimeline.h"
+		$File	"createsfmanimation.h"
+		$File	"dmearcballrenderable.h"
+		$File	"dmecolorcorrectionfxclip.h"
+		$File	"dmegamecommand.h"
+		$File	"dmegameparticlesystem.h"
+		$File	"dmegametempent.h"
+		$File	"dmehslgrainfxclip.h"
+		$File	"dmeenginepostfxclip.h"
+		$File	"dmeparticlesystem.h"
+		$File	"DmePuppet.h"
+		$File	"DmePuppetCollide.h"
+		$File	"dmeviewportfxclip.h"
+		$File	"FilmStripPanel.h"
+		$File	"grapheditorpanel.h"
+		$File	"grapheditortoolbar.h"
+		$File	"ifm_dragdrop.h"
+		$File	"ifm_edgethumb.h"
+		$File	"ifm_inoutthumb.h"
+		$File	"ifm_mouseoperations.h"
+		$File	"infopage.h"
+		$File	"ipreviewchangedlistener.h"
+		$File	"midiutils.h"
+		$File	"MouseDragOperation.h"
+		$File	"MouseMessageForwardingPanel.h"
+		$File	"MovieDoc.h"
+		$File	"movielayoff.h"
+		$File	"MovieMaker.h"
+		$File	"posterlayoff.h"
+		$File	"PropertiesContainer.h"
+		$File	"qtremotematerial.h"
+		$File	"rollstickhelper.h"
+		$File	"ScriptEditorPage.h"
+		$File	"SetClipNameDialog.h"
+		$File	"SetProgressiveRefinementDialog.h"
+		$File	"SetSoundNameDialog.h"
+		$File	"sfm_poisson.h"
+		$File	"sfm_renderutils.h"
+		$File	"sfm_utils.h"
+		$File	"statusbar.h"
+		$File	"StatusBarColorPicker.h"
+		$File	"TimeCode.h"
+		$File	"TimeSelectionOps.h"
+		$File	"TimeSelectionUIPanel.h"
+		$File	"TrackGroupSplitter.h"
+		$File	"TrackGroupVisibilityPanel.h"
+		$File   "videocachectrl.h"
+	}
+
+	$Folder	"Public Header Files"
+	{
+		$File	"$SRCDIR\public\tools\bonelist.cpp"
+		$File	"$SRCDIR\public\tools\bonelist.h"
+		$File	"$SRCDIR\public\sentence.h"
+		$File	"$SRCDIR\public\tier1\interface.h"
+		$File	"$SRCDIR\public\interpolatortypes.h"
+		$File	"$SRCDIR\public\vgui_controls\KeyBoardEditorDialog.h"
+		$File	"$SRCDIR\public\tier1\lerp_functions.h"
+		$File   "$SRCDIR\public\jigglebones.h"
+
+		$File	"$SRCDIR\public\collisionutils.cpp"					\
+				"$SRCDIR\public\movieobjects\movieobjects.cpp"		\
+				"$SRCDIR\public\interpolatortypes.cpp"				\
+				"$SRCDIR\public\registry.cpp"						\
+				"$SRCDIR\public\sentence.cpp"						\
+				"$SRCDIR\public\vgui_controls\vgui_controls.cpp"	\
+				"$SRCDIR\public\sfmobjects\sfmobjects.cpp"			\
+				"$SRCDIR\public\studio_virtualmodel.cpp"			\
+				"$SRCDIR\public\jigglebones.cpp"
+				{
+					$Configuration
+					{
+						$Compiler
+						{
+							$Create/UsePrecompiledHeader		"Not Using Precompiled Headers"
+						}
+					}
+				}
+	}
+
+	$Folder	"Link Libraries"
+	{
+		$Lib	"bitmap"
+		$Lib	"bonesetup"
+		$Lib	"datamodel"
+		$Lib	"dme_controls"
+		$Lib	"dmeutils"
+		$Lib	"dmserializers"
+		$Lib	"dmxloader"
+		$Lib	"mathlib"
+		$Lib	"matsys_controls"
+		$Lib	"meshutils"
+		$Lib	"movieobjects"
+		$Lib	"particles"
+		$Lib	"sfmobjects"
+		$Lib	"tier2"
+		$Lib	"tier3"
+		$Lib	"toolutils"
+		$Lib	"vgui_controls"
+		$File   "$SRCDIR\lib\public\python\valvePython_python$PYTHONVER.lib"
+		$File	"$SRCDIR\lib\public\python\swig_datamodel_python$PYTHONVER.lib"
+		$File	"$SRCDIR\lib\public\python\swig_movieobjects_python$PYTHONVER.lib"
+		$File	"$SRCDIR\lib\public\python\swig_dmeutils_python$PYTHONVER.lib"
+		$lib    "socketlib"
+	}
+	
+	$Folder "Resources" 
+	{
+		$File "$RESOURCEDIR\boxrocket_english.txt"
+		$File "$RESOURCEDIR\BoxRocket.res"
+		{
+			$Configuration
+			{
+				$ExcludedFromBuild    "yes"
+			}
+		}
+	}
+}

@@ -1,0 +1,1 @@
+devtools\bin\vpc.exe /portal2 +game_licensee +sfm /nocheckfiles /mksln IFM.sln

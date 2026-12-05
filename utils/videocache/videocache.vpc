@@ -1,0 +1,55 @@
+//-----------------------------------------------------------------------------
+//	VIDEOCACHE.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		"..\.."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+
+$Include "$SRCDIR\vpc_scripts\source_exe_con_base.vpc"
+
+$Configuration	
+{	
+	$Compiler
+	{
+		$AdditionalIncludeDirectories		"$BASE;..\..\common"
+		$AdditionalIncludeDirectories		"$BASE;..\..\common\quicktime_win32" [$WIN32]
+	}
+}
+
+$Configuration	"Debug"
+{
+	$Linker
+	{
+		$DebuggableAssembly					"Runtime tracking and disable optimizations (/ASSEMBLYDEBUG)"
+	}
+	
+}
+
+
+$Project "videocache"
+{
+	$Folder "Source Files"
+	{
+		-$File	"$SRCDIR\public\tier0\memoverride.cpp"
+		$File	"videocache.cpp"
+	}
+	
+	$Folder "Public Header Files"
+	{
+		$File	"$SRCDIR\common\videocache\videocachecommands.h"
+	
+	}
+	
+	$Folder	"Link Libraries"
+	{
+		$Lib	"$LIBPUBLIC\mathlib"
+		$Lib	"$LIBPUBLIC\tier2"
+		$Lib	"$LIBPUBLIC\bitmap"
+		$lib    "$LIBPUBLIC\socketlib"
+		$lib    "$LIBCOMMON\quicktime\QTMLClient"
+	}
+}
+ 
+ 

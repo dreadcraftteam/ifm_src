@@ -1,0 +1,62 @@
+//-----------------------------------------------------------------------------
+//
+//	valvePython_base.vpc - Valve Python library - Base VPC file
+//
+//	Do not compile this directly, compile the valvePython_##.vpc files
+//
+//-----------------------------------------------------------------------------
+
+$MacroRequired		"PYTHONVER"
+
+$Macro SRCDIR		"..\..\.."
+
+$Macro OUTLIBNAME	"valvePython_python$PYTHONVER"
+
+$Macro NOAPPENDPLATSUBDIR "1"
+$Macro OUTLIBDIR	"$SRCDIR\lib\public\python$PLATSUBDIR"
+
+$Include "$SRCDIR\vpc_scripts\source_lib_win32_base.vpc"
+
+$Include "$SRCDIR\vpc_scripts\python_inc_$PYTHONVER.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\common\python\$PYTHONVER;$SRCDIR\public\python"
+		// The debug_lib_check.cpp thing doesn't like LIBNAME's with a . in them
+		$PreprocessorDefinitions		"$BASE;LIBNAME=valvePython"
+	}
+}
+
+$Configuration  "Debug"
+{
+	$General
+	{
+		$OutputDirectory				"Debug_Python$PYTHONVER$PLATSUBDIR"	[!$VS2010]
+		$IntermediateDirectory			"Debug_Python$PYTHONVER$PLATSUBDIR"
+	}
+}
+
+$Configuration  "Release"
+{
+	$General
+	{
+		$OutputDirectory				"Release_Python$PYTHONVER$PLATSUBDIR"	[!$VS2010]
+		$IntermediateDirectory			"Release_Python$PYTHONVER$PLATSUBDIR"
+	}
+}
+
+$Project	"valvepython_python$PYTHONVER"
+{
+	$Folder	"Source Files"
+	{
+		$File	"valvePython.cpp"
+		$File	"valvepythondatamodel.cpp"
+	}
+
+	$Folder	"Header Files"
+	{
+		$File	"$SRCDIR\public\python\valvePython\valvePython.h"
+	}
+}
